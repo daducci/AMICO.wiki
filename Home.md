@@ -10,5 +10,5 @@ Implementation of the linear framework for Accelerated Microstructure Imaging vi
 
 AMICO is written in two different languages:
 
-- **MATLAB**: this is the original implementation of the AMICO framework (and, to date, more stable). The corresponding documentation can be found [`here`](matlab/).
-- **Python**: this is a *work-in-progress* porting to Python; please use this code at your own risk! The corresponding documentation can be found [`here`](python/).
+- **MATLAB**: this is the original implementation of the AMICO framework (and, to date, more stable). The corresponding documentation can be found [`here`](matlab).
+- **Python**: this is a *work-in-progress* porting to Python; please use this code at your own risk! The corresponding documentation can be found [`here`](python).
