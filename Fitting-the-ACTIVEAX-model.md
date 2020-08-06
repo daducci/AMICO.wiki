@@ -1,5 +1,3 @@
-# Fitting the ACTIVEAX model
-
 With this tutorial you can learn how to fit the [ActiveAx model](http://www.ncbi.nlm.nih.gov/pubmed/20580932) to a sample dataset.
 
 ## 1. Prepare dataset
