@@ -1,1 +1,0 @@
-![](images/fig_comparison_resolution_LUT.png)
