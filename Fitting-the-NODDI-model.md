@@ -1,2 +1,1 @@
-ccc
-[[fig_comparion_resolution_LUT.png]]
+![](images/fig_comparison_resolution_LUT.png)
