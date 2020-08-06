@@ -1,7 +1,7 @@
 * [Home](Home)
-  * [Installation](installation)
-  * Usage
-    * [NODDI model](Fitting-the-NODDI-model)
-    * [ACTIVEAX model](Fitting-the-ACTIVEAX-model)
-    * [Using lower angular resolution](Decreasing-the-angular-resolution)
-
+* [Installation](Installation)
+* Usage
+  * [NODDI model](Fitting-the-NODDI-model)
+  * [ACTIVEAX model](Fitting-the-ACTIVEAX-model)
+  * [Using lower angular resolution](Decreasing-the-angular-resolution)
+  * [Removing rician bias before fitting](Removing-rician-bias-before-fitting)
