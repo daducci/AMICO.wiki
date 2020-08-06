@@ -2,7 +2,7 @@ This wiki contains a series of tutorials/demos to show how to use the AMICO fram
 
 - [[Fitting-the-NODDI-model]]
 - [[Fitting-the-ACTIVEAX-model]]
-- [Using lower angular resolution](NODDI_lowres.md)
+- [[NODDI-lowres]]
 
 Short tutorials for preprocessing dMRI data before fitting can be found here:
 - [Removing rician bias](preproc_debias.md)
