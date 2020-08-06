@@ -51,7 +51,9 @@ ae.save_results()
 
 Please note that the value of `ndirs` **must match around all the functions**. When the value of `ndirs` is not specified, AMICO will use as default `ndirs = 181*181 = 32,761` directions over the half-sphere. AMICO does not support an arbitrary number of directions. The value of `ndirs` has to be one the values in the set: {500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000, 32761 (default)}.
 
-# Differences in memory consumption
+# Differences between the two reconstructions
+
+## Memory consumption
 
 The following figure shows the differences in memory of the LUT.
 
@@ -80,7 +82,7 @@ The following figure shows the differences in memory of the LUT.
 |       32761       |   3.2  Gigabytes  |
 ```
 
-# Differences in the fitting
+## Quality of the fit
 
 A change in the resolution affects the fitting process. The following figure illustrates the differences in the fitting between `ndirs=500` and `ndirs=32761`.
 
