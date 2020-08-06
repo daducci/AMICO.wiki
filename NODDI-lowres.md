@@ -92,4 +92,4 @@ The following figure shows the differences in memory of the LUT.
 
 A change in the resolution affects the fitting process. The following figures illustrates the differences in the fitting between `ndirs=500` and `ndirs=32761`.
 
-![comparison](img/fig_comparison_resolution_LUT.png)
+![comparison](fig_comparison_resolution_LUT.png)
