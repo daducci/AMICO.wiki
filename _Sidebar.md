@@ -6,3 +6,4 @@
   * [ACTIVEAX model](Fitting-the-ACTIVEAX-model)
   * [Using lower angular resolution](Decreasing-the-angular-resolution)
   * [Removing rician bias before fitting](Removing-rician-bias-before-fitting)
+* [Credits](Credits)
