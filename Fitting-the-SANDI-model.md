@@ -148,7 +148,7 @@ Now you need to set the regularisation parameters according to your data and if 
 ```python
 >>> lambda1 = 0         # lambda1 <-- L1 regularization term (MUST be varied according to data)
 >>> lambda2 = 5.0E-3    # lambda2 <-- L2 regularization term (MUST be varied according to data)
->>> ae.set_solver( lambda1=0, lambda2=5.0E-3 ) 
+>>> ae.set_solver( lambda1=lambda1, lambda2=lambda2 ) 
 >>> ae.fit()
 
 -> Fitting "SANDI" model to 8107 voxels:
