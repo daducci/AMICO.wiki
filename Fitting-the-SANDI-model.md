@@ -121,8 +121,8 @@ It takes a little time depending on the number of voxels.
 Now you need to set the regularisation parameters according to your data and if you need to apply L1 or L2 regularization or a combination of both.
 
 ```python
->>> lambda1 = 0         # lambda1 <-- L1 regularization term (can be varied according to data)
->>> lambda2 = 5.0E-3    # lambda2 <-- L2 regularization term (can be varied according to data)
+>>> lambda1 = 0         # lambda1 <-- L1 regularization term (MUST be varied according to data)
+>>> lambda2 = 5.0E-3    # lambda2 <-- L2 regularization term (MUST be varied according to data)
 >>> ae.set_solver( lambda1=0, lambda2=5.0E-3 ) 
 >>> ae.fit()
 
