@@ -1,39 +1,29 @@
-With this tutorial you can learn how to fit the [NODDI model](http://www.ncbi.nlm.nih.gov/pubmed/22484410) to a sample dataset.
+With this tutorial you can learn how to fit the [SANDI model](https://www.sciencedirect.com/science/article/pii/S1053811920303220) to a sample dataset.
 
 # 1. Prepare dataset
 
-We will use the sample dataset available from the [NODDI official website](http://mig.cs.ucl.ac.uk/index.php?n=Tutorial.NODDImatlab).
+We will use the sample dataset available from the [SANDI official repository](https://www.sciencedirect.com/science/article/pii/S1053811920303220).
 
-After unzipping, create the directory structure as follows:
+After unzipping, the directory will look like as follows:
 
 ```
-└── Study01
-    └── Subject01
-        ├── NODDI_DWI.hdr
-        ├── NODDI_DWI.img
-        ├── NODDI_protocol.bval
-        ├── NODDI_protocol.bvec
-        ├── brain_mask.hdr
-        ├── brain_mask.img
-        ├── roi_mask.hdr
-        └── roi_mask.img
+└── Test_data
+    ├── brain_mask.nii.gz
+    ├── bvals.bval
+    ├── bvecs.bvec
+    ├── raw_data.nii.gz
 ```
 
 # 2. DWI preprocess
 
 Usually DWI images need some preprocessing (e.g., eddy current correction, head movement correction, and skull stripping).
-You need to perform these pre-preprocessing steps before fitting the model.
+You need to perform these pre-preprocessing steps before fitting the model. 
 
-Assuming this pre-processing has already been done for this sample dataset, we skip this step here.
+Assuming this pre-processing has already been done for this sample dataset, we skip those and we provide only some last supplementary steps that are specific to the SANDI model.
 
 # 3. Fitting the model to the data
 
-Now, you are in the directory where `Study01` exists.
-
-```bash
-$ ls
-Study01
-```
+Now, you are in the directory `Test_data`.
 
 Run the Python interpreter (of course, ipython is your best friend),
 
@@ -45,32 +35,49 @@ In the Python shell, import the AMICO library and setup/initialize the framework
 
 ```python
 >>> import amico
->>> amico.core.setup()
+>>> amico.core.setup( ndirs=1 )
 ```
 
-This step will precompute all the necessary rotation matrices and store them in `~/.dipy`. Note that this setup/initialization step is necessary only once.
-
+Note that this setup/initialization step is necessary only once.
 
 ## Load the data
 Now, you can tell AMICO the location/directory containing all the data for this study/subject:
 
 ```python
->>> ae = amico.Evaluation("Study01", "Subject01")
+>>> ae = amico.Evaluation(".", ".")
 ```
 
-If you don't have a scheme file, you can generate it from the bvals/bvecs files as follows:
+The Rician Noise debias has been already done on this dataset so we set it to 'False' but in case you need it for your dataset you can use the two lines below
 
 ```python
->>> amico.util.fsl2scheme("Study01/Subject01/NODDI_protocol.bval", "Study01/Subject01/NODDI_protocol.bvec")
-
--> Writing scheme file to [ Study01/Subject01/NODDI_protocol.scheme ]
-'Study01/Subject01/NODDI_protocol.scheme'
+>>> ae.set_config("doDebiasSignal",False)
+>>> #ae.set_config( 'DWI-SNR', 30.0 ) <-- if you change to "True" line before
 ```
+
+To fit the SANDI model you also need to perform a directional average on your data as follow
+
+```python
+>>> ae.set_config('doDirectionalAverage', True)
+```
+
+You can generate the scheme file from the bvals/bvecs files and values of delta and small_delta of your acquisition as follows:
+
+```python
+>>> delta = 0.020           # time between pulses [s]
+>>> small_delta = 0.0055    # pulses duration in [s]
+>>> TE = 0.030              # echo time if different from delta+small_delta [s] (optional)
+>>> amico.util.sandi2scheme("bvals.bval","bvecs.bvec", delta, small_delta, TE_data=TE, schemeFilename ="SANDI_scheme.txt", bStep=100)
+
+-> Writing scheme file to [ SANDI_scheme.txt ]
+'SANDI_scheme.txt'
+```
+
+Note that TE is not mandatory and if not provided it will be computed internally as the sum of delta and small_delta. Moreover, in case delta and small_delta (and echo time) have different values for different directions and/or shell the corresponding files can be provided in the same format as "bvals.bval"
 
 Load the data:
 
 ```python
->>> ae.load_data(dwi_filename = "NODDI_DWI.img", scheme_filename = "NODDI_protocol.scheme", mask_filename = "roi_mask.img", b0_thr = 0)
+>>> ae.load_data(dwi_filename="raw_data.nii.gz",scheme_filename="SANDI_scheme.txt",mask_filename="brain_mask.nii.gz", b0_thr = 10)
 
 -> Loading data:
 	* DWI signal...
@@ -87,11 +94,11 @@ Load the data:
 ```
 
 ## Compute the response functions
-Set model for NODDI and generate the response functions for all the compartments:
+Set model for SANDI and generate the response functions for all the compartments:
 
 ```python
->>> ae.set_model("NODDI")
->>> ae.generate_kernels()
+>>> aae.set_model("SANDI")
+>>> ae.generate_kernels(regenerate=True, ndirs=1 )
 
 -> Creating LUT for "NODDI" model:
    [ 149.3 seconds ]
@@ -104,26 +111,31 @@ Load the precomputed kernels (at higher resolution) and adapt them to the actual
 ```python
 >>> ae.load_kernels()
 
--> Resampling LUT for subject "Subject01":
+-> Resampling LUT for subject:
    [ 52.2 seconds ]
 ```
 
 ## Model fit
-It takes a little time depending on the number of voxels (but much much faster than the original NODDI).
+It takes a little time depending on the number of voxels.
+
+Now you need to set the regularisation parameters according to your data and if you need to apply L1 or L2 regularization or a combination of both.
 
 ```python
+>>> lambda1 = 0         # lambda1 <-- L1 regularization term (can be varied according to data)
+>>> lambda2 = 5.0E-3    # lambda2 <-- L2 regularization term (can be varied according to data)
+>>> ae.set_solver( lambda1=0, lambda2=5.0E-3 ) 
 >>> ae.fit()
 
--> Fitting "NODDI" model to 5478 voxels:
+-> Fitting "SANDI" model to XXXX voxels:
    [ 00h 00m 09s ]
 ```
 
 Finally, save the results as NIfTI images:
 
 ```python
->>> ae.save_results()
+>>> ae.save_results(save_dir_avg=True)
 
--> Saving output to "AMICO/NODDI/*":
+-> Saving output to "AMICO/SMT/*":
 	- configuration  [OK]
 	- FIT_dir.nii.gz  [OK]
 	- FIT_ICVF.nii.gz  [OK]
@@ -136,11 +148,11 @@ Well done!!
 
 # 4. View results
 
-You will find the estimated parameters of the NODDI model, i.e. ODI, ICVF and ISOVF, in the subject's subdirectory `AMICO/NODDI`.
+You will find the estimated parameters of the SANDI model, i.e. , in the subdirectory `AMICO/SANDI`.
 
 
 ```bash
-$ ls Study01/Subject01/AMICO/NODDI/
+$ ls AMICO/SANDI/
 FIT_ICVF.nii.gz		FIT_OD.nii.gz		config.pickle
 FIT_ISOVF.nii.gz	FIT_dir.nii.gz
 ```
