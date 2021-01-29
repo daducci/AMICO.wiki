@@ -155,8 +155,8 @@ You will find the estimated parameters of the SANDI model, i.e. , in the subdire
 
 ```bash
 $ ls AMICO/SANDI/
-FIT_De.nii.gz		FIT_fextra		FIT_Rsoma.nii.gz		config.pickle
-FIT_Din.nii.gz		FIT_fneurite		FIT_fsoma.nii.gz
+FIT_De.nii.gz		FIT_fextra.nii.gz	FIT_Rsoma.nii.gz	config.pickle
+FIT_Din.nii.gz		FIT_fneurite.nii.gz	FIT_fsoma.nii.gz
 ```
 
 Open them with your favorite viewer. Congratulations!!
