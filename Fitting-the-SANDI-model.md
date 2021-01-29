@@ -97,7 +97,7 @@ Load the data:
 Set model for SANDI and generate the response functions for all the compartments:
 
 ```python
->>> aae.set_model("SANDI")
+>>> ae.set_model("SANDI")
 >>> ae.generate_kernels(regenerate=True, ndirs=1 )
 
 -> Creating LUT for "SANDI" model:
