@@ -2,7 +2,7 @@ With this tutorial you can learn how to fit the [SANDI model](https://www.scienc
 
 # 1. Prepare dataset
 
-We will use the sample dataset available from the [SANDI official repository](https://www.sciencedirect.com/science/article/pii/S1053811920303220).
+We will use the sample dataset available from the [test repository](https://drive.google.com/drive/folders/1FJ-mg-UOmH9HFnBYWrlqJ00vT1FMHwY2?usp=sharing) (These data where kindly provided by Dr. Andrada Ianus).
 
 After unzipping, the directory will look like as follows:
 
