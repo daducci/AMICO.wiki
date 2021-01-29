@@ -2,28 +2,28 @@ With this tutorial you can learn how to fit the [SANDI model](https://www.scienc
 
 # 1. Prepare dataset
 
-We will use the sample dataset available from the [test repository](https://drive.google.com/drive/folders/1FJ-mg-UOmH9HFnBYWrlqJ00vT1FMHwY2?usp=sharing) (These data were kindly provided by Dr. Andrada Ianus and were acquired at Shemesh Lab).
+We will use the sample dataset available from the [BrainHack repository](https://drive.google.com/drive/folders/1FJ-mg-UOmH9HFnBYWrlqJ00vT1FMHwY2?usp=sharing) (These data were kindly provided by Dr. Andrada Ianus and Dr. Noam Shemesh were acquired in the Preclinical MRI Lab at Champalimaud Foundation).
 
 After unzipping, the directory will look like as follows:
 
 ```
-└── Test_data
-    ├── brain_mask.nii.gz
+└── SANDI_Data_BrainHack_Shared
+    ├── MouseData_Slice_Mask.nii
     ├── bvals.bval
     ├── bvecs.bvec
-    ├── raw_data.nii.gz
+    ├── MouseData_Slice.nii
 ```
 
 # 2. DWI preprocess
 
-Usually DWI images need some preprocessing (e.g., eddy current correction, head movement correction, and skull stripping).
+Usually, DWI images need some preprocessing (e.g., eddy current correction, head movement correction, and skull stripping).
 You need to perform these pre-preprocessing steps before fitting the model. 
 
 Assuming this pre-processing has already been done for this sample dataset, we skip those and we provide only some last supplementary steps that are specific to the SANDI model.
 
 # 3. Fitting the model to the data
 
-Now, you are in the directory `Test_data`.
+Now, you are in the directory `SANDI_Data_BrainHack_Shared`.
 
 Run the Python interpreter (of course, ipython is your best friend),
 
@@ -77,20 +77,31 @@ Note that TE is not mandatory and if not provided it will be computed internally
 Load the data:
 
 ```python
->>> ae.load_data(dwi_filename="raw_data.nii.gz",scheme_filename="SANDI_scheme.txt",mask_filename="brain_mask.nii.gz", b0_thr = 10)
+>>> ae.load_data(dwi_filename="MouseData_Slice.nii",scheme_filename="SANDI_scheme.txt",mask_filename="MouseData_Slice_Mask.nii", b0_thr = 10)
 
--> Loading data:
-	* DWI signal...
-		- dim    = 128 x 128 x 50 x 81
-		- pixdim = 1.875 x 1.875 x 2.500
-	* Acquisition scheme...
-		- 81 samples, 2 shells
-		- 9 @ b=0 , 24 @ b=700.0 , 48 @ b=2000.0
-	* Binary mask...
-		- dim    = 128 x 128 x 50
-		- pixdim = 1.875 x 1.875 x 2.500
-		- voxels = 5478
-   [ 0.2 seconds ]
+-> Loading Data:
+    * DWI signal
+	- dim    = 118 x 100 x 2 x 336
+	- pixdim = 0.120 x 0.120 x 0.400
+    * Acquisition scheme
+	- 336 samples, 8 shells
+	- 16 @ b=0 , 40 @ b=1000.0 , 40 @ b=4000.0 , 40 @ b=7000.0 , 40 @ b=10000.0 , 40 @ b=2500.0 , 40 @ b=5500.0 , 40 @ b=8500.0 , 40 @ b=12500.0 
+    * Binary mask
+	- dim    = 118 x 100 x 2
+	- pixdim = 0.120 x 0.120 x 0.400
+	- voxels = 8107
+   [ 0.0 seconds ]
+
+-> Preprocessing:
+    * Normalizing to b0... [ min=0.00,  mean=0.47, max=3.96 ]
+    * Keeping all b0 volume(s)
+    * Performing the directional average on the signal of each shell... 
+	- dim    = 118 x 100 x 2 x 9
+	- pixdim = 0.120 x 0.120 x 0.400
+    * Acquisition scheme
+	- 9 samples, 8 shells
+	- 1 @ b=0 , 1 @ b=1000.0 , 1 @ b=2500.0 , 1 @ b=4000.0 , 1 @ b=5500.0 , 1 @ b=7000.0 , 1 @ b=8500.0 , 1 @ b=10000.0 , 1 @ b=12500.0 
+   [ 0.0 seconds ]
 ```
 
 ## Compute the response functions
@@ -101,7 +112,7 @@ Set model for SANDI and generate the response functions for all the compartments
 >>> ae.generate_kernels(regenerate=True, ndirs=1 )
 
 -> Creating LUT for "SANDI" model:
-   [ XXX seconds ]
+   [ 3.9 seconds ]
 ```
 
 Note that you need to compute the reponse functions only once per study; in fact, scheme files with same b-values but different number/distribution of samples on each shell will result in the same precomputed kernels (which are actually computed at higher angular resolution). The function `generate_kernels()` does not recompute the kernels if they already exist, unless the flag `regenerate` is set, e.g. `generate_kernels( regenerate = True )`.
@@ -112,7 +123,7 @@ Load the precomputed kernels (at higher resolution) and adapt them to the actual
 >>> ae.load_kernels()
 
 -> Resampling LUT for subject:
-   [ 52.2 seconds ]
+   [ 0.0 seconds ]
 ```
 
 ## Model fit
@@ -126,8 +137,8 @@ Now you need to set the regularisation parameters according to your data and if 
 >>> ae.set_solver( lambda1=0, lambda2=5.0E-3 ) 
 >>> ae.fit()
 
--> Fitting "SANDI" model to XXXX voxels:
-   [ 00h 00m 09s ]
+-> Fitting "SANDI" model to 8107 voxels:
+   [ 00h 00m 08s ]
 ```
 
 Finally, save the results as NIfTI images:
@@ -137,12 +148,14 @@ Finally, save the results as NIfTI images:
 
 -> Saving output to "AMICO/SANDI/*":
 	- configuration  [OK]
-	- FIT_De.nii.gz  [OK]
-	- FIT_Din.nii.gz  [OK]
-	- FIT_fextra.nii.gz  [OK]
-	- FIT_fneurite.nii.gz  [OK]
 	- FIT_fsoma.nii.gz  [OK]
+	- FIT_fneurite.nii.gz  [OK]
+	- FIT_fextra.nii.gz  [OK]
 	- FIT_Rsoma.nii.gz  [OK]
+	- FIT_Din.nii.gz  [OK]
+	- FIT_De.nii.gz  [OK]
+	- dir_avg_signal.nii.gz  [OK]
+	- dir_avg.scheme  [OK]
    [ DONE ]
 ```
 
@@ -155,8 +168,8 @@ You will find the estimated parameters of the SANDI model, i.e. , in the subdire
 
 ```bash
 $ ls AMICO/SANDI/
-FIT_De.nii.gz		FIT_fextra.nii.gz	FIT_Rsoma.nii.gz	config.pickle
-FIT_Din.nii.gz		FIT_fneurite.nii.gz	FIT_fsoma.nii.gz
+FIT_De.nii.gz		FIT_fextra.nii.gz	FIT_Rsoma.nii.gz	dir_avg_signal.nii.gz	config.pickle
+FIT_Din.nii.gz		FIT_fneurite.nii.gz	FIT_fsoma.nii.gz.       dir_avg.scheme
 ```
 
 Open them with your favorite viewer. Congratulations!!
