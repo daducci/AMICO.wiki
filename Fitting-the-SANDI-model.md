@@ -135,12 +135,14 @@ Finally, save the results as NIfTI images:
 ```python
 >>> ae.save_results(save_dir_avg=True)
 
--> Saving output to "AMICO/SMT/*":
+-> Saving output to "AMICO/SANDI/*":
 	- configuration  [OK]
-	- FIT_dir.nii.gz  [OK]
-	- FIT_ICVF.nii.gz  [OK]
-	- FIT_OD.nii.gz  [OK]
-	- FIT_ISOVF.nii.gz  [OK]
+	- FIT_De.nii.gz  [OK]
+	- FIT_Din.nii.gz  [OK]
+	- FIT_fextra.nii.gz  [OK]
+	- FIT_fneurite.nii.gz  [OK]
+	- FIT_fsoma.nii.gz  [OK]
+	- FIT_Rsoma.nii.gz  [OK]
    [ DONE ]
 ```
 
@@ -153,8 +155,8 @@ You will find the estimated parameters of the SANDI model, i.e. , in the subdire
 
 ```bash
 $ ls AMICO/SANDI/
-FIT_ICVF.nii.gz		FIT_OD.nii.gz		config.pickle
-FIT_ISOVF.nii.gz	FIT_dir.nii.gz
+FIT_De.nii.gz		FIT_fextra		FIT_Rsoma.nii.gz		config.pickle
+FIT_Din.nii.gz		FIT_fneurite		FIT_fsoma.nii.gz
 ```
 
 Open them with your favorite viewer. Congratulations!!
