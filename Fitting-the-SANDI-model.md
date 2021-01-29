@@ -100,8 +100,8 @@ Set model for SANDI and generate the response functions for all the compartments
 >>> aae.set_model("SANDI")
 >>> ae.generate_kernels(regenerate=True, ndirs=1 )
 
--> Creating LUT for "NODDI" model:
-   [ 149.3 seconds ]
+-> Creating LUT for "SANDI" model:
+   [ XXX seconds ]
 ```
 
 Note that you need to compute the reponse functions only once per study; in fact, scheme files with same b-values but different number/distribution of samples on each shell will result in the same precomputed kernels (which are actually computed at higher angular resolution). The function `generate_kernels()` does not recompute the kernels if they already exist, unless the flag `regenerate` is set, e.g. `generate_kernels( regenerate = True )`.
