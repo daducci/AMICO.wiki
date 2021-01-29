@@ -8,4 +8,4 @@
 ![GitHub watchers](https://img.shields.io/github/watchers/daducci/AMICO?style=social)
 ![GitHub followers](https://img.shields.io/github/followers/daducci?style=social)
 ![GitHub contributors](https://img.shields.io/github/contributors-anon/daducci/AMICO?style=social&link)
-![Twitter Follow](https://img.shields.io/twitter/follow/ADaducci)
+![Twitter Follow](https://img.shields.io/twitter/follow/ADaducci?link=https://twitter.com/ADaducci)
