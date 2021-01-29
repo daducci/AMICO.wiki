@@ -72,7 +72,8 @@ You can generate the scheme file from the bvals/bvecs files and values of delta 
 'SANDI_scheme.txt'
 ```
 
-Note that TE is not mandatory and if not provided it will be computed internally as the sum of delta and small_delta. Moreover, in case delta and small_delta (and echo time) have different values for different directions and/or shell the corresponding files can be provided in the same format as "bvals.bval"
+
+**NOTE** that TE is not mandatory and if not provided it will be computed internally as the sum of delta and small_delta. Moreover, in case delta and small_delta (and echo time) have different values for different directions and/or shell the corresponding files can be provided in the same format as "bvals.bval".
 
 Load the data:
 
@@ -116,6 +117,19 @@ Set model for SANDI and generate the response functions for all the compartments
 ```
 
 Note that you need to compute the reponse functions only once per study; in fact, scheme files with same b-values but different number/distribution of samples on each shell will result in the same precomputed kernels (which are actually computed at higher angular resolution). The function `generate_kernels()` does not recompute the kernels if they already exist, unless the flag `regenerate` is set, e.g. `generate_kernels( regenerate = True )`.
+
+Also, the dictionary provided as default inside the code was optimized for the specific acquisition of the data in SANDI_Data_BrainHack_Shared. To change them, before `generate_kernels( regenerate = True )`, add:
+
+```python
+d_is   = 3.0E-3                                 # Intra-soma diffusivity [mm^2/s]
+Rs=np.array([1.55555556e-06,3.44444444e-06,4.44444444e-06,5.33333333e-06,6.00000000e-06,6.55555556e-06,8.11111111e-06,9.55555556e-06,1.16666667e-05])                             # Radii of the soma [meters]
+d_in=np.array([0.00091667,0.00169444,0.003])    # Intra-neurite diffusivitie(s) [mm^2/s]
+d_isos=np.array([0.00036111,0.00163889,0.003])  # Extra-cellular isotropic mean diffusivitie(s) [mm^2/s]
+
+ae.model.set(d_is, Rs, d_in, d_isos) 
+```
+
+
 
 Load the precomputed kernels (at higher resolution) and adapt them to the actual scheme (distribution of points on each shell) of the current subject:
 
