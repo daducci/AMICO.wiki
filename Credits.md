@@ -34,9 +34,9 @@ UCL Microstructure Imaging Tool who helped in developing the project at its earl
 
 _Accelerated Microstructure Imaging via Convex Optimization (AMICO) from diffusion MRI data_. Alessandro Daducci, Erick Canales-Rodriguez, Hui Zhang, Tim Dyrby, Daniel C Alexander, Jean-Philippe Thiran. NeuroImage 105, pp. 32-44 (2015)
 
-_NODDI: practical in vivo neurite orientation dispersion and density imaging of the human brain_. Hui Zhang, Torben Schneider, Claudia A Wheeler-Kingshott, Daniel C Alexander Neuroimage. 16;61(4):1000-16 (2012)
+_NODDI: practical in vivo neurite orientation dispersion and density imaging of the human brain_. Hui Zhang, Torben Schneider, Claudia A Wheeler-Kingshott, Daniel C Alexander NeuroImage. 16;61(4):1000-16 (2012)
 
-_Orientationally invariant indices of axon diameter and density from diffusion MRI_. Daniel C Alexander, Penny L Hubbard, Matt G Hall, Elizabeth A Moore, Maurice Ptito, Geoff J M Parker, Tim B Dyrby. Neuroimage. 1;52(4):1374-89 (2010)
+_Orientationally invariant indices of axon diameter and density from diffusion MRI_. Daniel C Alexander, Penny L Hubbard, Matt G Hall, Elizabeth A Moore, Maurice Ptito, Geoff J M Parker, Tim B Dyrby. NeuroImage. 1;52(4):1374-89 (2010)
 
 _SANDI: A compartment-based model for non-invasive apparent soma and neurite imaging by diffusion MRI_. Marco Palombo, Andrada Ianus, Michele Guerreri, Daniel Nunes, Daniel C. Alexander, Noam Shemesh, Hui Zhang. NeuroImage. 125 (2020)
 
