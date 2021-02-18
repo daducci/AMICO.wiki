@@ -28,7 +28,7 @@ Alessandro Daducci with all the _Diffusion Imaging and Diffusion Estimation_ (DI
 
 * Brainhack team who helped in adapting AMICO to fit the SANDI model
 
-* UCL Microstructure Imaging Tool who helped in developing the project at its early stages
+* UCL Microstructure Imaging Group who helped in developing the project at its early stages
 
 # References
 
