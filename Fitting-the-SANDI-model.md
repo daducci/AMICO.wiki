@@ -106,19 +106,13 @@ Load the data:
 ```
 
 ## Compute the response functions
-Set model for SANDI and generate the response functions for all the compartments:
+Set model for SANDI
 
 ```python
 >>> ae.set_model("SANDI")
->>> ae.generate_kernels(regenerate=True, ndirs=1 )
-
--> Creating LUT for "SANDI" model:
-   [ 3.9 seconds ]
 ```
 
-Note that you need to compute the reponse functions only once per study; in fact, scheme files with same b-values but different number/distribution of samples on each shell will result in the same precomputed kernels (which are actually computed at higher angular resolution). The function `generate_kernels()` does not recompute the kernels if they already exist, unless the flag `regenerate` is set, e.g. `generate_kernels( regenerate = True )`.
-
-Also, the dictionary provided as default inside the code was optimized for the specific acquisition of the data in SANDI_Data_BrainHack_Shared. To change them, before `generate_kernels( regenerate = True )`, add:
+Note that the dictionary provided as default inside the code was optimized for the specific acquisition of the data in SANDI_Data_BrainHack_Shared. If you need to change them you can modify the following variables:
 
 ```python
 >>> d_is   = 3.0E-3                                 # Intra-soma diffusivity [mm^2/s]
@@ -129,6 +123,15 @@ Also, the dictionary provided as default inside the code was optimized for the s
 >>> ae.model.set(d_is, Rs, d_in, d_isos) 
 ```
 
+Generate the response functions for all the compartments:
+```python
+>>> ae.generate_kernels(regenerate=True, ndirs=1 )
+
+-> Creating LUT for "SANDI" model:
+   [ 3.9 seconds ]
+```
+
+Note that you need to compute the reponse functions only once per study; in fact, scheme files with same b-values but different number/distribution of samples on each shell will result in the same precomputed kernels (which are actually computed at higher angular resolution). The function `generate_kernels()` does not recompute the kernels if they already exist, unless the flag `regenerate` is set, e.g. `generate_kernels( regenerate = True )`.
 
 
 Load the precomputed kernels (at higher resolution) and adapt them to the actual scheme (distribution of points on each shell) of the current subject:
