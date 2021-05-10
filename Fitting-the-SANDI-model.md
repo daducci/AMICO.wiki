@@ -1,5 +1,10 @@
 With this tutorial you can learn how to fit the [SANDI model](https://www.sciencedirect.com/science/article/pii/S1053811920303220) to a sample dataset.
 
+**IMPORTANT NOTE**
+* Fitting and data requirements: the default setting we present here should be used only on data with at least 5 b shells. Although we strongly discourage it, to fit the model to data with less b shells, one or more model parameters must be fixed (e.g., for data with only 3 shells, 2 of the 5 model parameters must be fixed to a reasonable value). 
+* Interpretation: the interpretation of the compartments of this model as meaningful biological structures holds under specific assumptions that can be valid in specific experimental regimes (see [Palombo et al 2020](https://www.sciencedirect.com/science/article/pii/S1053811920303220) ). In particular, for in vivo studies, diffusion time <~25 ms and some data at b>3000s/mm^2. Although we strongly discourage it, the model can be used to analyze also data outside this experimental regime, but then the biological interpretation of the model parameters should be taken vary carefully. 
+
+
 # 1. Prepare dataset
 
 We will use the sample dataset available from the [BrainHack repository](https://drive.google.com/drive/folders/1FJ-mg-UOmH9HFnBYWrlqJ00vT1FMHwY2?usp=sharing) (These data were kindly provided by Dr. Andrada Ianus and Dr. Noam Shemesh were acquired in the Preclinical MRI Lab at Champalimaud Foundation).
