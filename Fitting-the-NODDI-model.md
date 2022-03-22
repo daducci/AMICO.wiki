@@ -6,7 +6,7 @@ We will use the sample dataset available from the [NODDI official website](http:
 
 After unzipping, create the directory structure as follows:
 
-```
+```text
 └── Study01
     └── Subject01
         ├── NODDI_DWI.hdr
@@ -35,43 +35,38 @@ $ ls
 Study01
 ```
 
-Run the Python interpreter (of course, ipython is your best friend),
-
-```bash
-$ python
-```
-
-In the Python shell, import the AMICO library and setup/initialize the framework:
+Run the Python interpreter (of course, `ipython` is your best friend), and import the AMICO library and setup/initialize the framework:
 
 ```python
->>> import amico
->>> amico.setup()
+import amico
+amico.setup() # to run only the first time you use AMICO
 ```
 
-This step will precompute all the necessary rotation matrices and store them in `~/.dipy`. Note that this setup/initialization step is necessary only once.
+This step will precompute all the necessary rotation matrices and store them in `~/.dipy`. Note that the setup/initialization step is necessary only once.
 
 
 ## Load the data
-Now, you can tell AMICO the location/directory containing all the data for this study/subject:
-
-```python
->>> ae = amico.Evaluation("Study01", "Subject01")
-```
 
 If you don't have a scheme file, you can generate it from the bvals/bvecs files as follows:
-
 ```python
->>> amico.util.fsl2scheme("Study01/Subject01/NODDI_protocol.bval", "Study01/Subject01/NODDI_protocol.bvec")
+amico.util.fsl2scheme("Study01/Subject01/NODDI_protocol.bval", "Study01/Subject01/NODDI_protocol.bvec")
+```
 
+Output:
+```text
 -> Writing scheme file to [ Study01/Subject01/NODDI_protocol.scheme ]
 'Study01/Subject01/NODDI_protocol.scheme'
 ```
 
-Load the data:
+Now, you can tell AMICO the location/directory containing all the data for this study/subject and load the corresponding files:
 
 ```python
->>> ae.load_data(dwi_filename = "NODDI_DWI.img", scheme_filename = "NODDI_protocol.scheme", mask_filename = "roi_mask.img", b0_thr = 0)
+ae = amico.Evaluation("Study01", "Subject01")
+ae.load_data( "NODDI_DWI.img", "NODDI_protocol.scheme", mask_filename="roi_mask.img", b0_thr=0 )
+```
 
+Output:
+```text
 -> Loading data:
 	* DWI signal...
 		- dim    = 128 x 128 x 50 x 81
@@ -90,9 +85,12 @@ Load the data:
 Set model for NODDI and generate the response functions for all the compartments:
 
 ```python
->>> ae.set_model("NODDI")
->>> ae.generate_kernels()
+ae.set_model("NODDI")
+ae.generate_kernels()
+```
 
+Output:
+```text
 -> Creating LUT for "NODDI" model:
    [ 149.3 seconds ]
 ```
@@ -102,8 +100,11 @@ Note that you need to compute the reponse functions only once per study; in fact
 Load the precomputed kernels (at higher resolution) and adapt them to the actual scheme (distribution of points on each shell) of the current subject:
 
 ```python
->>> ae.load_kernels()
+ae.load_kernels()
+```
 
+Output:
+```text
 -> Resampling LUT for subject "Subject01":
    [ 52.2 seconds ]
 ```
@@ -112,8 +113,11 @@ Load the precomputed kernels (at higher resolution) and adapt them to the actual
 It takes a little time depending on the number of voxels (but much much faster than the original NODDI).
 
 ```python
->>> ae.fit()
+ae.fit()
+```
 
+Output:
+```text
 -> Fitting "NODDI" model to 5478 voxels:
    [ 00h 00m 09s ]
 ```
@@ -121,8 +125,11 @@ It takes a little time depending on the number of voxels (but much much faster t
 Finally, save the results as NIfTI images:
 
 ```python
->>> ae.save_results()
+ae.save_results()
+```
 
+Output:
+```text
 -> Saving output to "AMICO/NODDI/*":
 	- configuration  [OK]
 	- FIT_dir.nii.gz  [OK]
@@ -136,14 +143,15 @@ Well done!!
 
 # 4. View results
 
-You will find the estimated parameters of the NODDI model, i.e. ODI, ICVF and ISOVF, in the subject's subdirectory `AMICO/NODDI`.
+You will find the estimated parameters of the NODDI model, i.e. ODI, ICVF and ISOVF, in the subject's subdirectory `Study01/Subject01/AMICO/NODDI` which should look like this:
 
-
-```bash
-$ ls Study01/Subject01/AMICO/NODDI/
-FIT_ICVF.nii.gz		FIT_OD.nii.gz		config.pickle
-FIT_ISOVF.nii.gz	FIT_dir.nii.gz
+```text
+└── Study01/Subject01/AMICO/NODDI
+    ├── config.pickle
+    ├── FIT_dir.nii.gz
+    ├── FIT_ICVF.nii.gz
+    ├── FIT_ISOVF.nii.gz
+    ├── FIT_OD.nii.gz
 ```
 
 Open them with your favorite viewer. Congratulations!!
-
