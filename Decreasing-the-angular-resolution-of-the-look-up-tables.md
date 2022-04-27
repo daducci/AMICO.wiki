@@ -1,12 +1,12 @@
-This tutorial illustrates how to **drecrease the resolution of the look-up table (a.k.a. LUT)** for the possible orientations of the fiber populations used in AMICO.
+This tutorial illustrates how to **change the resolution of the look-up tables (a.k.a. LUT)** that is internally used by AMICO to discretize the possible orientations of the fiber populations in each voxel.
 
-# Starting script
+# Exxample script
 
 Check the [NODDI demo](Fit-the-NODDI-model), which contains an example dataset and the following code:
 
 ```python
 import amico
-amico.core.setup()
+amico.setup() # to be run only once
 
 ae = amico.Evaluation( "Study01", "Subject01" )
 
@@ -15,7 +15,7 @@ amico.util.fsl2scheme( "Study01/Subject01/NODDI_protocol.bval", "Study01/Subject
 ae.load_data( dwi_filename="NODDI_DWI.img", scheme_filename="NODDI_protocol.scheme", mask_filename="roi_mask.img", b0_thr=0 )
 
 ae.set_model( "NODDI" )
-ae.generate_kernels()
+ae.generate_kernels( regenerate=True )
 ae.load_kernels()
 
 ae.fit()
@@ -24,32 +24,15 @@ ae.save_results()
 
 # Change the resolution
 
-In order to change the resolution of the LUT in AMICO, we have to specify the desired number of directions by changing the value of the parameter `ndirs` in the functions:
+In order to change the resolution of the LUT internally used by AMICO, we can specify the desired number of directions using the parameter `ndirs` of the `generate_kernels()` function.
 
-- `core.setup()`
-- `generate_kernels()`
-
-In this example, we modify the above code to use **500 directions**. The modified code should be like this:
+For example, if we want to instruct AMICO to use only **500 directions** (over the half-sphere) to discretize the possible orientations of the fiber populations in each voxel, we sh. The modified code should be like this:
 
 ```python
-import amico
-amico.core.setup( ndirs=500 )
-
-ae = amico.Evaluation( "Study01", "Subject01" )
-
-amico.util.fsl2scheme( "Study01/Subject01/NODDI_protocol.bval", "Study01/Subject01/NODDI_protocol.bvec" )
-
-ae.load_data( dwi_filename="NODDI_DWI.img", scheme_filename="NODDI_protocol.scheme", mask_filename="brain_mask.img", b0_thr=0 )
-
-ae.set_model( "NODDI" )
-ae.generate_kernels( ndirs=500 )
-ae.load_kernels()
-
-ae.fit()
-ae.save_results()
+ae.generate_kernels( ndirs=500, regenerate=True )
 ```
 
-Please note that the value of `ndirs` **must match around all the functions**. When the value of `ndirs` is not specified, AMICO will use as default `ndirs = 181*181 = 32,761` directions over the half-sphere. AMICO does not support an arbitrary number of directions. The value of `ndirs` has to be one the values in the set: {500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000, 32761 (default)}.
+The value of `ndirs` can take one of the following values: {500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000, 32761}. Please note that when the value of `ndirs` is not specified, AMICO will use `32761 = 181*181` directions by default. 
 
 # Differences between the two reconstructions
 
