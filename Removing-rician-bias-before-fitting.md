@@ -2,7 +2,7 @@ Inside python, set your study and subject:
 
 ```python
 import amico
-amico.core.setup()
+amico.setup()
 ae = amico.Evaluation( "Study02", "Subject01" )
 ```
 
