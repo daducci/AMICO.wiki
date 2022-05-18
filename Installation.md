@@ -3,7 +3,7 @@
 Open the system shell and run:
 
 ```bash
-pip install dmri-amico
+pip install dmri-amico -U
 ```
 
 This will download and install AMICO from the [Python Package Index](https://pypi.org).
