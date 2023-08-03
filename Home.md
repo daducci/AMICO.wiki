@@ -7,6 +7,7 @@ This wiki contains a series of tutorials/demos to show how to use the `AMICO` fr
 ## Table of content
 - [Home](home)
 - [How to install](installation)
+- [What's new](news)
 - [Tutorials](tutorials)
   - [NODDI](NODDI)
   - [SANDI](SANDI)

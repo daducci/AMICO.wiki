@@ -1,4 +1,5 @@
 - [Home](home)
+- [What's new](news)
 - [How to install](installation)
 - [Tutorials](tutorials)
   - [NODDI](NODDI)
