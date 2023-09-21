@@ -1,4 +1,3 @@
-# How to install AMICO
 ## Install from PyPI
 ```Shell
 $ pip install dmri-amico
