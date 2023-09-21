@@ -1,4 +1,3 @@
-# Credits
 ### This page is dedicated to thanking people who has been involved in this project as well as to collect all the papers that should be cited when using the `AMICO` tool to fit different microstructural models.
 
 ## Project leader
@@ -15,6 +14,7 @@
 - Maxime Descoteaux (Université de Sherbrooke)
 - Simona Schiavi (University of Verona)
 - Clorindo Notte (University of Verona)
+- Ilaria Gabusi (University of Verona)
 
 ## Other contributors
 - Brainhack team who helped in adapting AMICO to fit the SANDI model
