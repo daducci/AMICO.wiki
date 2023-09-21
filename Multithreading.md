@@ -1,4 +1,3 @@
-# Multithreading
 ## Fitting threads
 By default, `AMICO` uses all the available cores on your machine to speed up the fitting process. However, you can specify the number of threads to use with the `n_threads` configuration parameter:
 ```Python
