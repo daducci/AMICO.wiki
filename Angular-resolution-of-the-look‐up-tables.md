@@ -1,4 +1,3 @@
-# Angular resolution of the look-up tables
 This tutorial illustrates how to __change the resolution of the look-up tables (a.k.a. LUT)__ that is internally used by AMICO to discretize the possible orientations of the fiber populations in each voxel.
 
 ## Change the resolution
