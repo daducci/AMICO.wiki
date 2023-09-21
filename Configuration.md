@@ -1,4 +1,4 @@
-- ### [Configuration parameters](Configuration-parameers)
-- ### [Angular resolution of the look-up tables](Angular-resolution-of-the-look-up-tables)
+- ### [Configuration parameters](Configuration-parameters)
+- ### [Angular resolution of the look-up tables](Angular-resolution-of-the-look‐up-tables)
 - ### [Removing rician bias before fitting](Removing-rician-bias-before-fitting)
 - ### [Multithreading](Multithreading)
