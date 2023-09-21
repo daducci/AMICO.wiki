@@ -19,9 +19,9 @@ __`doComputeNRMSE`__<br>Compute the normalized root mean square error between th
 
 __`doMergeB0`__<br>Merge the b0 images into a single volume. (default is `False`)
 
-__`doDebiasSignal`__<br>Remove Rician bias from the signal. See the [Rician bias](rician_bias) section for more information. (default is `False`)
+__`doDebiasSignal`__<br>Remove Rician bias from the signal. See the [Removing rician bias before fitting](Removing-rician-bias-before-fitting) section for more information. (default is `False`)
 
-__`DWI-SNR`__<br>Signal-to-noise ratio of the DWI data (SNR = b0/sigma). See the [Rician bias](rician_bias) section for more information. (default is `None`)
+__`DWI-SNR`__<br>Signal-to-noise ratio of the DWI data (SNR = b0/sigma). See the [Removing rician bias before fitting](Removing-rician-bias-before-fitting) section for more information. (default is `None`)
 > **Warning**
 >
 > This parameter must be set if the `doDebiasSignal` parameter is set to `True`
@@ -46,6 +46,6 @@ __`doDirectionalAverage`__<br>Perform the directional average of the signal of e
 
 __`DTI_fit_method`__<br>Fit method for the diffusion tensor model. Possible values are `OLS` (ordinary least squares) and `WLS` (weighted least squares). (default is `OLS`)
 
-__`n_threads`__<br>Number of threads to use during the model fitting. If `-1` the number of threads is set to the number of available CPUs in the system. See the [multithreading](multithreading) section for more information. (default is `-1`)
+__`n_threads`__<br>Number of threads to use during the model fitting. If `-1` the number of threads is set to the number of available CPUs in the system. See the [Multithreading](Multithreading) section for more information. (default is `-1`)
 
-__`BLAS_n_threads`__<br>Number of threads to use in the threadpool-backend of common BLAS implementations. If `-1` the number of threads is set to the number of available CPUs in the system. See the [multithreading](multithreading) section for more information. (dafault is `1`)
+__`BLAS_n_threads`__<br>Number of threads to use in the threadpool-backend of common BLAS implementations. If `-1` the number of threads is set to the number of available CPUs in the system. See the [Multithreading](Multithreading) section for more information. (dafault is `1`)

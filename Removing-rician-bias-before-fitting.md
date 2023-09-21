@@ -11,4 +11,4 @@ Before loading your data, activate Rician debias and set the signal-to-noise rat
 >>> ae.set_config('DWI-SNR', 30.0)
 ```
 
-You can then proceed loading your DWI data, as well as setting the microstructure model to fit as described in the [tutorials](tutorials).
+You can then proceed loading your DWI data, as well as setting the microstructure model to fit as described in the [Tutorials](Tutorials).
