@@ -1,4 +1,3 @@
-# Removing rician bias before fitting
 In a Python shell, import the `AMICO` library and instantiate an `Evaluation` object:
 ```Python
 >>> import amico
