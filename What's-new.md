@@ -15,10 +15,10 @@ Default `ndirs` parameter in the `generate_kernels()` method is now set to `500`
 __`DTI_fit_method`__<br>
 New parameter to set the method used to fit the diffusion tensor model to compute the principal diffusion directions.
 
-__`n_threads`__<br>
-Now the parameter to set the number of threads used by `AMICO` during the model fitting is `n_threads` instead of `parallel_jobs`.
+__`nthreads`__<br>
+Now the parameter to set the number of threads used by `AMICO` during the model fitting is `nthreads` instead of `parallel_jobs`.
 
-__`BLAS_n_threads`__<br>
+__`BLAS_nthreads`__<br>
 New parameter to set the number of threads used by BLAS libraries.
 
 __`doComputeRMSE`__<br>
