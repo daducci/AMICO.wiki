@@ -30,14 +30,14 @@ Usually, DWI images need some preprocessing (e.g., eddy current correction, head
 ### Initialization
 Move into the `SANDI_Data_BrainHack_Shared` directory and run a Python interpreter:
 ```Shell
-$ cd SANDI_Data_BrainHack_Shared
-$ python
+cd SANDI_Data_BrainHack_Shared
+python
 ```
 
 In the Python shell, import the `AMICO` library and setup/initialize the framework:
 ```Python
->>> import amico
->>> amico.setup()
+import amico
+amico.setup()
 
 -> Precomputing rotation matrices:
    [ DONE ]
@@ -48,20 +48,20 @@ In the Python shell, import the `AMICO` library and setup/initialize the framewo
 
 Now you can instantiate an `Evaluation` object and start the analysis:
 ```Python
->>> ae = amico.Evaluation()
+ae = amico.Evaluation()
 ```
 
 To fit the `SANDI` model you also need to perform a directional average on your data. You can do it by setting the `doDirectionalAverage` flag to `True` with the `set_config()` method:
 ```Python
->>> ae.set_config('doDirectionalAverage', True)
+ae.set_config('doDirectionalAverage', True)
 ```
 
 You can generate the scheme file from the bvals/bvecs files and values of delta and small_delta of your acquisition with the `sandi2scheme()` method:
 ```Python
->>> delta = 0.02 # Time between pulses [s]
->>> small_delta = 0.0055 # Pulses duration in [s]
->>> TE = 0.03 # Echo time if different from delta+small_delta [s] (optional)
->>> amico.util.sandi2scheme('bvals.bval', 'bvecs.bvec', delta, small_delta, TE_data=TE, schemeFilename='SANDI_scheme.txt', bStep=100)
+delta = 0.02 # Time between pulses [s]
+small_delta = 0.0055 # Pulses duration in [s]
+TE = 0.03 # Echo time if different from delta+small_delta [s] (optional)
+amico.util.sandi2scheme('bvals.bval', 'bvecs.bvec', delta, small_delta, TE_data=TE, schemeFilename='SANDI_scheme.txt', bStep=100)
 
 -> Rounding b-values to nearest multiple of 100.0
 
@@ -75,7 +75,7 @@ You can generate the scheme file from the bvals/bvecs files and values of delta 
 ### Load the data
 Load your data with the `load_data()` method:
 ```Python
->>> ae.load_data(dwi_filename='MouseData_Slice.nii', scheme_filename='SANDI_scheme.txt', mask_filename='MouseData_Slice_Mask.nii', b0_thr=10)
+ae.load_data(dwi_filename='MouseData_Slice.nii', scheme_filename='SANDI_scheme.txt', mask_filename='MouseData_Slice_Mask.nii', b0_thr=10)
 
 -> Loading data:
 	* DWI signal
@@ -105,13 +105,13 @@ Load your data with the `load_data()` method:
 ### Compute the response functions
 Set the `SANDI` model with the `set_model()` method and generate the response functions with the `generate_kernels()` method:
 ```Python
->>> ae.set_model('SANDI')
->>> d_is = 3e-3 # Intra-soma diffusivity [mm^2/s]
->>> Rs = np.array([1.55555556e-06, 3.44444444e-06, 4.44444444e-06, 5.33333333e-06, 6.00000000e-06, 6.55555556e-06, 8.11111111e-06, 9.55555556e-06, 1.16666667e-05]) # Radii of the soma [meters]
->>> d_in = np.array([0.00091667, 0.00169444, 0.003]) # Intra-neurite diffusivitie(s) [mm^2/s]
->>> d_isos = np.array([0.00036111, 0.00163889, 0.003]) # Extra-cellular isotropic mean diffusivitie(s) [mm^2/s]
->>> ae.model.set(d_is, Rs, d_in, d_isos)
->>> ae.generate_kernels(regenerate=True, ndirs=1)
+ae.set_model('SANDI')
+d_is = 3e-3 # Intra-soma diffusivity [mm^2/s]
+Rs = np.array([1.55555556e-06, 3.44444444e-06, 4.44444444e-06, 5.33333333e-06, 6.00000000e-06, 6.55555556e-06, 8.11111111e-06, 9.55555556e-06, 1.16666667e-05]) # Radii of the soma [meters]
+d_in = np.array([0.00091667, 0.00169444, 0.003]) # Intra-neurite diffusivitie(s) [mm^2/s]
+d_isos = np.array([0.00036111, 0.00163889, 0.003]) # Extra-cellular isotropic mean diffusivitie(s) [mm^2/s]
+ae.model.set(d_is, Rs, d_in, d_isos)
+ae.generate_kernels(regenerate=True, ndirs=1)
 
 -> Creating LUT for "SANDI" model:
    [ 0.8 seconds ]
@@ -123,7 +123,7 @@ Set the `SANDI` model with the `set_model()` method and generate the response fu
 
 Load the precomputed kernels (at higher resolution) and adapt them to the actual scheme (distribution of points on each shell) of the current subject with the `load_kernels()` method:
 ```Python
->>> ae.load_kernels()
+ae.load_kernels()
 
 -> Resampling LUT for subject ".":
    [ 0.0 seconds ]
@@ -132,10 +132,10 @@ Load the precomputed kernels (at higher resolution) and adapt them to the actual
 ### Fit the model to the data
 Fit the model to the data with the `fit()` method:
 ```Python
->>> lambda1 = 0 # L1 regularization term (MUST be varied according to data)
->>> lambda2 = 5e-3 # L2 regularization term (MUST be varied according to data)
->>> ae.set_solver(lambda1=lambda1, lambda2=lambda2)
->>> ae.fit()
+lambda1 = 0 # L1 regularization term (MUST be varied according to data)
+lambda2 = 5e-3 # L2 regularization term (MUST be varied according to data)
+ae.set_solver(lambda1=lambda1, lambda2=lambda2)
+ae.fit()
 
 -> Fitting 'SANDI' model to 8107 voxels (using 32 threads):
    [ 00h 00m 00s ]
@@ -147,7 +147,7 @@ Fit the model to the data with the `fit()` method:
 ### Save the results
 Finally, save the results as NIfTI images with the `save_results()` method:
 ```Python
->>> ae.save_results(save_dir_avg=True)
+ae.save_results(save_dir_avg=True)
 
 -> Saving output to "AMICO/SANDI/*":
 	- configuration  [OK]

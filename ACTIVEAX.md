@@ -12,8 +12,8 @@ Download the sample DWI data:
 
 Merge the downloaded datasets into one:
 ```Shell
-$ export FSLOUTPUTTYPE=NIFTI_GZ
-$ fslmerge -t DWI.nii.gz DRCMR_MAP_ActiveAx4CCfit_exvivo_E2503_Mbrain1_PGSE_b13183_3b0_N90.nii.gz DRCMR_MAP_ActiveAx4CCfit_exvivo_E2503_Mbrain1_PGSE_b1925_3b0_N90.nii.gz DRCMR_MAP_ActiveAx4CCfit_exvivo_E2503_Mbrain1_PGSE_b1931_3b0_N90.nii.gz DRCMR_MAP_ActiveAx4CCfit_exvivo_E2503_Mbrain1_PGSE_b3091_3b0_N90.nii.gz
+export FSLOUTPUTTYPE=NIFTI_GZ
+fslmerge -t DWI.nii.gz DRCMR_MAP_ActiveAx4CCfit_exvivo_E2503_Mbrain1_PGSE_b13183_3b0_N90.nii.gz DRCMR_MAP_ActiveAx4CCfit_exvivo_E2503_Mbrain1_PGSE_b1925_3b0_N90.nii.gz DRCMR_MAP_ActiveAx4CCfit_exvivo_E2503_Mbrain1_PGSE_b1931_3b0_N90.nii.gz DRCMR_MAP_ActiveAx4CCfit_exvivo_E2503_Mbrain1_PGSE_b3091_3b0_N90.nii.gz
 ```
 
 Download the scheme file and the binary mask of the corpus callosum:
@@ -39,14 +39,14 @@ Usually, DWI images need some preprocessing (e.g., eddy current correction, head
 ### Initialization
 Move into the `sub_01` directory and run a Python interpreter:
 ```Shell
-$ cd sub_01
-$ python
+cd sub_01
+python
 ```
 
 In the Python shell, import the `AMICO` library and setup/initialize the framework:
 ```Python
->>> import amico
->>> amico.setup()
+import amico
+amico.setup()
 
 -> Precomputing rotation matrices:
    [ DONE ]
@@ -57,13 +57,13 @@ In the Python shell, import the `AMICO` library and setup/initialize the framewo
 
 Now you can instantiate an `Evaluation` object and start the analysis:
 ```Python
->>> ae = amico.Evaluation()
+ae = amico.Evaluation()
 ```
 
 ### Load the data
 Load your data with the `load_data()` method:
 ```Python
->>> ae.load_data(dwi_filename='DWI.nii.gz', scheme_filename='ActiveAxG140_PM.scheme1', mask_filename='ActiveAx_Tutorial_MidSagCC.nii', b0_thr=0)
+ae.load_data(dwi_filename='DWI.nii.gz', scheme_filename='ActiveAxG140_PM.scheme1', mask_filename='ActiveAx_Tutorial_MidSagCC.nii', b0_thr=0)
 
 -> Loading data:
 	* DWI signal
@@ -87,8 +87,8 @@ Load your data with the `load_data()` method:
 ### Compute the response functions
 Set the `CylinderZeppelinBall` model with the `set_model()` method and generate the response functions with the `generate_kernels()` method:
 ```Python
->>> ae.set_model('CylinderZeppelinBall')
->>> ae.generate_kernels(regenerate=True)
+ae.set_model('CylinderZeppelinBall')
+ae.generate_kernels(regenerate=True)
 
 -> Creating LUT for "Cylinder-Zeppelin-Ball" model:
    [ 1.7 seconds ]
@@ -99,7 +99,7 @@ Set the `CylinderZeppelinBall` model with the `set_model()` method and generate 
 
 Load the precomputed kernels (at higher resolution) and adapt them to the actual scheme (distribution of points on each shell) of the current subject with the `load_kernels()` method:
 ```Python
->>> ae.load_kernels()
+ae.load_kernels()
 
 -> Resampling LUT for subject ".":
    [ 0.2 seconds ]
@@ -108,7 +108,7 @@ Load the precomputed kernels (at higher resolution) and adapt them to the actual
 ### Fit the model to the data
 Fit the model to the data with the `fit()` method:
 ```Python
->>> ae.fit()
+ae.fit()
 
 -> Estimating principal directions (OLS):
    [ 00h 00m 00s ]
@@ -120,7 +120,7 @@ Fit the model to the data with the `fit()` method:
 ### Save the results
 Finally, save the results as NIfTI images with the `save_results()` method:
 ```Python
->>> ae.save_results()
+ae.save_results()
 
 -> Saving output to "AMICO/CylinderZeppelinBall/*":
 	- configuration  [OK]

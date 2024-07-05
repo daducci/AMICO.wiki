@@ -25,14 +25,14 @@ Usually, DWI images need some preprocessing (e.g., eddy current correction, head
 ### Initialization
 Move into the `NODDI_example_dataset` directory and run a Python interpreter:
 ```Shell
-$ cd NODDI_example_dataset
-$ python
+cd NODDI_example_dataset
+python
 ```
 
 In the Python shell, import the `AMICO` library and setup/initialize the framework:
 ```Python
->>> import amico
->>> amico.setup()
+import amico
+amico.setup()
 
 -> Precomputing rotation matrices:
    [ DONE ]
@@ -43,12 +43,12 @@ In the Python shell, import the `AMICO` library and setup/initialize the framewo
 
 Now you can instantiate an `Evaluation` object and start the analysis:
 ```Python
->>> ae = amico.Evaluation()
+ae = amico.Evaluation()
 ```
 
 You can generate the scheme file from the bvals/bvecs files of your acquisition with the `fsl2scheme()` method:
 ```Python
->>> amico.util.fsl2scheme('NODDI_protocol.bval', 'NODDI_protocol.bvec')
+amico.util.fsl2scheme('NODDI_protocol.bval', 'NODDI_protocol.bvec')
 
 -> Writing scheme file to [ NODDI_protocol.scheme ]
 'NODDI_protocol.scheme'
@@ -57,7 +57,7 @@ You can generate the scheme file from the bvals/bvecs files of your acquisition 
 ### Load the data
 Load your data with the `load_data()` method:
 ```Python
->>> ae.load_data('NODDI_DWI.img', 'NODDI_protocol.scheme', mask_filename='brain_mask.img', b0_thr=0)
+ae.load_data('NODDI_DWI.img', 'NODDI_protocol.scheme', mask_filename='brain_mask.img', b0_thr=0)
 
 -> Loading data:
 	* DWI signal
@@ -81,8 +81,8 @@ Load your data with the `load_data()` method:
 ### Compute the response functions
 Set the `NODDI` model with the `set_model()` method and generate the response functions with the `generate_kernels()` method:
 ```Python
->>> ae.set_model('NODDI')
->>> ae.generate_kernels(regenerate=True)
+ae.set_model('NODDI')
+ae.generate_kernels(regenerate=True)
 
 -> Creating LUT for "NODDI" model:
    [ 1.8 seconds ]
@@ -93,7 +93,7 @@ Set the `NODDI` model with the `set_model()` method and generate the response fu
 
 Load the precomputed kernels (at higher resolution) and adapt them to the actual scheme (distribution of points on each shell) of the current subject with the `load_kernels()` method:
 ```Python
->>> ae.load_kernels()
+ae.load_kernels()
 
 -> Resampling LUT for subject ".":
    [ 0.4 seconds ]
@@ -102,7 +102,7 @@ Load the precomputed kernels (at higher resolution) and adapt them to the actual
 ### Fit the model to the data
 Fit the model to the data with the `fit()` method:
 ```Python
->>> ae.fit()
+ae.fit()
 
 -> Estimating principal directions (OLS):
    [ 00h 00m 01s ]
@@ -114,7 +114,7 @@ Fit the model to the data with the `fit()` method:
 ### Save the results
 Finally, save the results as NIfTI images with the `save_results()` method:
 ```Python
->>> ae.save_results()
+ae.save_results()
 
 -> Saving output to "AMICO/NODDI/*":
 	- configuration  [OK]

@@ -1,9 +1,9 @@
 You can set the configuration parameters of `AMICO` by calling the `set_config()` method of the `Evaluation` class:
 ```Python
->>> import amico
+import amico
 
->>> ae = amico.Evaluation()
->>> ae.set_config('config_name', value)
+ae = amico.Evaluation()
+ae.set_config('config_name', value)
 ```
 
 ## General parameters

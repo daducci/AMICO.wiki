@@ -1,6 +1,6 @@
 ## Install from PyPI
 ```Shell
-$ pip install dmri-amico
+pip install dmri-amico
 ```
 
 ### PyPI available prebuilt wheels
@@ -23,15 +23,15 @@ $ pip install dmri-amico
 
 ### 1. Clone the repository
 ```Shell
-$ git clone https://github.com/daducci/AMICO.git
-$ cd AMICO
+git clone https://github.com/daducci/AMICO.git
+cd AMICO
 ```
 
 ### 2. Set up OpenBLAS
 The location of the OpenBLAS library must be specified in a `site.cfg` file located in the root of the `AMICO` repository. You can use the `setup_site.py` helper script, which will create a `site.cfg` file with the specified settings for you.
 ```Shell
 # Help
-$ python setup_site.py --help
+python setup_site.py --help
 usage: setup_site.py [-h] section library library_dir include_dir
 
 positional arguments:
@@ -44,10 +44,10 @@ optional arguments:
   -h, --help   show this help message and exit
 
 # Windows
-$ python setup_site.py openblas libopenblas C:\OpenBLAS\lib C:\OpenBLAS\include
+python setup_site.py openblas libopenblas C:\OpenBLAS\lib C:\OpenBLAS\include
 
 # MacOS/Linux
-$ python setup_site.py openblas openblas /home/OpenBLAS/lib /home/OpenBLAS/include
+python setup_site.py openblas openblas /home/OpenBLAS/lib /home/OpenBLAS/include
 ```
 You can create a `site.cfg` file by yourself. See the `site.cfg.example` file included in the `AMICO` repository for documentation.
 ```ini
@@ -66,27 +66,27 @@ include_dirs = /home/OpenBLAS/include
 
 ### 3. Build the wheel
 ```Shell
-$ pip install build
-$ python -m build -w
+pip install build
+python -m build -w
 ```
 
 ### 4. Repair the wheel (add runtime dependency on OpenBLAS)
 ```Shell
 # Windows
-$ pip install delvewheel
-$ delvewheel repair --add-path OpenBLAS\bin -w dest_dir -v wheel_to_repair.whl
+pip install delvewheel
+delvewheel repair --add-path OpenBLAS\bin -w dest_dir -v wheel_to_repair.whl
 
 # MacOS
-$ pip install delocate
-$ DYLD_LIBRARY_PATH=OpenBLAS/lib delocate-wheel -w dest_dir -v wheel_to_repair.whl
+pip install delocate
+DYLD_LIBRARY_PATH=OpenBLAS/lib delocate-wheel -w dest_dir -v wheel_to_repair.whl
 
 # Linux
-$ pip install auditwheel patchelf
-$ auditwheel show wheel_to_repair.whl # Show your target platform tag (e.g. manylinux2014_x86_64)
-$ LD_LIBRARY_PATH=OpenBLAS/lib auditwheel repair --plat target_platform -w dest_dir wheel_to_repair.whl
+pip install auditwheel patchelf
+auditwheel show wheel_to_repair.whl # Show your target platform tag (e.g. manylinux2014_x86_64)
+LD_LIBRARY_PATH=OpenBLAS/lib auditwheel repair --plat target_platform -w dest_dir wheel_to_repair.whl
 ```
 
 ### 5. Install the `dmri-amico` repaired wheel
 ```Shell
-$ pip install dest_dir/repaired_wheel.whl
+pip install dest_dir/repaired_wheel.whl
 ```
