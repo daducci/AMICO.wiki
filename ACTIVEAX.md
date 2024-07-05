@@ -51,8 +51,7 @@ amico.setup()
 -> Precomputing rotation matrices:
    [ DONE ]
 ```
-> **Note**
->
+> [!NOTE]
 > This step will precompute all the necessary rotation matrices and store them in `~/.dipy`. This initialization step is necessary only the first time you use `AMICO`.
 
 Now you can instantiate an `Evaluation` object and start the analysis:
@@ -93,8 +92,7 @@ ae.generate_kernels(regenerate=True)
 -> Creating LUT for "Cylinder-Zeppelin-Ball" model:
    [ 1.7 seconds ]
 ```
-> **Note**
->
+> [!NOTE]
 > You need to compute the reponse functions only once per study; in fact, scheme files with same b-values but different number/distribution of samples on each shell will result in the same precomputed kernels (which are actually computed at higher angular resolution). The method `generate_kernels()` does not recompute the kernels if they already exist, unless the flag `regenerate` is set, e.g. `generate_kernels(regenerate=True)`.
 
 Load the precomputed kernels (at higher resolution) and adapt them to the actual scheme (distribution of points on each shell) of the current subject with the `load_kernels()` method:

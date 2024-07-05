@@ -6,8 +6,7 @@ import amico
 ae = amico.Evaluation()
 ae.set_config('nthreads', 4)
 ```
-> **Note**
->
+> [!NOTE]
 > The `nthreads` parameter can be set to any positive integer value. If you set it to `-1`, `AMICO` will use all the available CPUs on your machine.
 
 ## BLAS threads
@@ -18,6 +17,5 @@ import amico
 ae = amico.Evaluation()
 ae.set_config('BLAS_nthreads', 4)
 ```
-> **Note**
->
+> [!NOTE]
 > The `BLAS_nthreads` parameter can be set to any positive integer value. If you set it to `-1`, `AMICO` will use all the available CPUs on your machine.
