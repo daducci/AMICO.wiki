@@ -20,7 +20,7 @@ to upgrade to the latest version.
 | __Python 3.12__ | cp312-win_amd64<br>cp312-win32 | cp312-macosx_x86_64<br>cp312-macosx_arm64 | cp312-manylinux_x86_64<br>cp312-manylinux_aarch64 |
 
 > [!NOTE]
-> MacOS wheels requeire MacOS 12.0 (Monterey) or later. If you are using an older version of MacOS, you can build `dmri-amico` from source (see the instructions below).
+> MacOS wheels require MacOS 12.0 (Monterey) or later. If you are using an older version of MacOS, you can build `dmri-amico` from source (see the instructions below).
 
 > [!NOTE]
 > If any of the prebuilt wheels listed above are compatible with your system, please feel free to contact us or open an issue [here](https://github.com/daducci/AMICO/issues).
