@@ -3,7 +3,7 @@
 `AMICO` now uses multithreading insted of multiprocessing. This allows to further speed up the fitting process. See the [Multithreading](Multithreading) section for more information.
 
 ## Principal diffusion direction
-The principal diffusion direction is now computed by default using the Ordinary Least Squares (OLS) method instead of the Weighted Least Squares (WLS) method. You can still use the WLS method by setting the `DTI_fit_method` parameter to `WLS`. See the [Configuration parameters](Configuration-parameters) section for more information.
+The principal diffusion direction is now computed by default using the Ordinary Least Squares (OLS) method instead of the Weighted Least Squares (WLS) method. You can still use the WLS method by setting the `DTI_fit_method` parameter to `WLS`. See the [Global configuration](Global-configuration) section for more information.
 
 ## Configuration parameters
 __`study_path` and `subject`__<br>
