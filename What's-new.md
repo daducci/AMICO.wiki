@@ -1,4 +1,4 @@
-### New features and improvements from `AMICO` v2.0.0
+### New features and improvements from `AMICO` v2
 ## Multithreading
 `AMICO` now uses multithreading insted of multiprocessing. This allows to further speed up the fitting process. See the [Multithreading](Multithreading) section for more information.
 
