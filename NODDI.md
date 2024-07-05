@@ -9,7 +9,7 @@ Download the sample dataset from the NODDI official website:
 
 After unzipping, your directory structure should look like this:
 
-```Shell
+```Text
 NODDI_example_dataset/
 ├── brain_mask.hdr
 ├── brain_mask.img
