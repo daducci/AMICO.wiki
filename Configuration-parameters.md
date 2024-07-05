@@ -1,4 +1,5 @@
 You can set the configuration parameters of `AMICO` by calling the `set_config()` method of the `Evaluation` class:
+
 ```Python
 import amico
 
@@ -22,6 +23,7 @@ __`doMergeB0`__<br>Merge the b0 images into a single volume. (default is `False`
 __`doDebiasSignal`__<br>Remove Rician bias from the signal. See the [Removing rician bias before fitting](Removing-rician-bias-before-fitting) section for more information. (default is `False`)
 
 __`DWI-SNR`__<br>Signal-to-noise ratio of the DWI data (SNR = b0/sigma). See the [Removing rician bias before fitting](Removing-rician-bias-before-fitting) section for more information. (default is `None`)
+
 > [!WARNING]
 > This parameter must be set if the `doDebiasSignal` parameter is set to `True`
 
@@ -34,6 +36,7 @@ __`doSaveCorrectedDWI`__<br>Save the corrected DWI. (default is `False`)
 
 ### SANDI
 __`doDirectionalAverage`__<br>Perform the directional average of the signal of each shell. (default is `False`)
+
 > [!WARNING]
 > This parameter must be set to `True` if you want to use the `SANDI` model
 

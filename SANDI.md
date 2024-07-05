@@ -76,8 +76,8 @@ amico.util.sandi2scheme('bvals.bval', 'bvecs.bvec', delta, small_delta, TE_data=
 
 -> Writing scheme file to [ SANDI_scheme.txt ]
 'SANDI_scheme.txt'
-
 ```
+
 > [!NOTE]
 > TE is not mandatory and if not provided it will be computed internally as the sum of delta and small_delta. Moreover, in case delta and small_delta (and echo time) have different values for different directions and/or shell the corresponding files can be provided in the same format as bvals.bval.
 
@@ -131,6 +131,7 @@ ae.generate_kernels(regenerate=True, ndirs=1)
 -> Creating LUT for "SANDI" model:
    [ 0.8 seconds ]
 ```
+
 > [!IMPORTANT]
 > - The dictionary provided as default inside the code was optimized for the specific acquisition of the data in SANDI_Data_BrainHack_Shared. If you need to change them you can modify model-specific variables and then set the model with the `set()` method.
 > - You need to compute the reponse functions only once per study; in fact, scheme files with same b-values but different number/distribution of samples on each shell will result in the same precomputed kernels (which are actually computed at higher angular resolution). The method `generate_kernels()` does not recompute the kernels if they already exist, unless the flag `regenerate` is set, e.g. `generate_kernels(regenerate=True)`.

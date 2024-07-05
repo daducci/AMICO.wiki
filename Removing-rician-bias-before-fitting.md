@@ -1,4 +1,5 @@
 In a Python shell, import the `AMICO` library and instantiate an `Evaluation` object:
+
 ```Python
 import amico
 
@@ -6,6 +7,7 @@ ae = amico.Evaluation()
 ```
 
 Before loading your data, activate Rician debias and set the signal-to-noise ratio (SNR) level with the `set_config()` method:
+
 ```Python
 ae.set_config('doDebiasSignal', True)
 ae.set_config('DWI-SNR', 30.0)

@@ -4,17 +4,19 @@ This tutorial illustrates how to __change the resolution of the look-up tables (
 In order to change the resolution of the LUT internally used by AMICO, we can specify the desired number of directions using the parameter `ndirs` of the `generate_kernels()` method.
 
 For example, if we want to instruct AMICO to use only __32761 directions__ (over the half-sphere) to discretize the possible orientations of the fiber populations in each voxel, we sh. The modified code should be like this:
+
 ```Python
 import amico
 
 amico.setup()
 ae = amico.Evaluation()
 
-... # Load data and set model
+# Load data and set model
 
 ae.generate_kernels(ndirs=500, regenerate=True)
 ```
-The value of `ndirs` can take one of the following values: {1, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000, 32761}. Please note that when the value of `ndirs` is not specified, AMICO will use `500` directions by default.
+
+The value of `ndirs` can take one of the following values: `1, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000, 32761`. Please note that when the value of `ndirs` is not specified, AMICO will use `500` directions by default.
 
 ## Differences between the two reconstructions
 ### Memory consumption
