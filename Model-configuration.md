@@ -13,7 +13,7 @@ __`dPar`__<br>Parallel diffusivity [mm^2/s]. (default is `1.7E-3`)
 
 __`dIso`__<br>Isotropic diffusivity [mm^2/s]. (default is `3.0E-3`)
 
-__`IC_VFs`__<br>Intra-cellular volume fractions. (default is `np.linspace(0.1, 0.99, 12`)
+__`IC_VFs`__<br>Intra-cellular volume fractions. (default is `np.linspace(0.1, 0.99, 12)`)
 
 __`IC_ODs`__<br>Intra-cellular orientation dispersions. (default is `np.hstack((np.array([0.03, 0.06]), np.linspace(0.09, 0.99, 10)))`)
 
