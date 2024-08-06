@@ -1,5 +1,5 @@
 - ### [Global configuration](Global-configuration)
 - ### [Model configuration](Model-configuration)
-- ### [Angular resolution of the look-up tables](Angular-resolution-of-the-look‐up-tables)
+- ### [Angular resolution of the look-up tables](Angular-resolution-of-the-look-up-tables)
 - ### [Removing rician bias before fitting](Removing-rician-bias-before-fitting)
 - ### [Multithreading](Multithreading)
