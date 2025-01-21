@@ -18,6 +18,7 @@ to upgrade to the latest version.
 | __Python 3.10__ | cp310-win_amd64<br>cp310-win32 | cp310-macosx_x86_64<br>cp310-macosx_arm64 | cp310-manylinux_x86_64<br>cp310-manylinux_aarch64 |
 | __Python 3.11__ | cp311-win_amd64<br>cp311-win32 | cp311-macosx_x86_64<br>cp311-macosx_arm64 | cp311-manylinux_x86_64<br>cp311-manylinux_aarch64 |
 | __Python 3.12__ | cp312-win_amd64<br>cp312-win32 | cp312-macosx_x86_64<br>cp312-macosx_arm64 | cp312-manylinux_x86_64<br>cp312-manylinux_aarch64 |
+| __Python 3.13__ | cp313-win_amd64<br>cp313-win32 | cp313-macosx_x86_64<br>cp313-macosx_arm64 | cp313-manylinux_x86_64<br>cp313-manylinux_aarch64 |
 
 > [!NOTE]
 > MacOS wheels require MacOS 12.0 (Monterey) or later. If you are using an older version of MacOS, you can build `dmri-amico` from source (see the instructions below).
